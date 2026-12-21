@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="CustomMods\**" />
+    <EmbeddedResource Remove="CustomMods\**" />
+    <None Remove="CustomMods\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="Common">
       <HintPath>D:\SteamLibrary\steamapps\common\Dawnsbury Days\Data\Common.dll</HintPath>
       <Private>False</Private>
@@ -19,10 +25,6 @@
       <HintPath>D:\SteamLibrary\steamapps\common\Dawnsbury Days\Data\MonoGame.Framework.dll</HintPath>
       <Private>False</Private>
     </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="CustomMods\" />
   </ItemGroup>
 
 </Project>

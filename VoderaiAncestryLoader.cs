@@ -65,7 +65,41 @@ public static class VoderaiAncestryLoader
                 sheet.AddSelectionOption(new SingleFeatSelectionOption("VoderaiProwler", "Voderai Prowler", 5,
                     (ft) => ft.Name.StartsWith("Voderai Prowler: ")));
             })
-        );
+            .WithOnCreature((sheet, creature) =>
+            {
+                var voderaiprowlFeat = sheet.AllFeats.FirstOrDefault(ft => ft.Name.StartsWith("Voderai Prowler:"));
+                if (voderaiprowlFeat != null)
+                {
+                    var voderaiProwler = VoderaiProwlerDescription.VoderaiProwlerDescriptions[voderaiprowlFeat.Name];
+                    var resistanceValue = (creature.Level + 1) / 2;
+                    creature.AddQEffect(new QEffect("Elemental Sweat",
+                        "You have " + voderaiProwler.DamageKind.HumanizeTitleCase2().ToLower() + " resistance " +
+                        resistanceValue + ".")
+                    {
+                        StateCheck = (qfSelf) =>
+                        {
+                            var voderai = qfSelf.Owner;
+                            voderai.WeaknessAndResistance.AddResistance(voderaiProwler.DamageKind, resistanceValue);
+                        },
+                    });
+                }
+                creature.AddQEffect(new QEffect()
+                {
+                    AfterYouTakeAction = async (effect, action) =>
+                    {
+                        if (action.HasTrait(Trait.AttackOfOpportunity))
+                        {
+                            int randomNumber = R.Next(1, 101); // percentage dice
+                            if (randomNumber <= 10) // if I roll 10 or less (10%)
+                            {
+                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
+                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
+                            }
+                        }
+                    }
+                });
+            }
+        ));
     }
 
     private static void AddFeats(IEnumerable<Feat> feats)
@@ -148,74 +182,18 @@ public static class VoderaiAncestryLoader
                             new[] { Trait.Finesse, Trait.Unarmed, Trait.Melee, Trait.Weapon })
                         .WithWeaponProperties(new WeaponProperties("1d6", DamageKind.Bludgeoning))
                 });
-                var voderaiprowlFeat = sheet.AllFeats.FirstOrDefault(ft => ft.Name.StartsWith("Voderai Prowler:"));
-                if (voderaiprowlFeat != null)
-                {
-                    var voderaiProwler = VoderaiProwlerDescription.VoderaiProwlerDescriptions[voderaiprowlFeat.Name];
-                    var resistanceValue = (creature.Level + 1) / 2;
-                    creature.AddQEffect(new QEffect("Elemental Sweat",
-                        "You have " + voderaiProwler.DamageKind.HumanizeTitleCase2().ToLower() + " resistance " +
-                        resistanceValue + ".")
-                    {
-                        StateCheck = (qfSelf) =>
-                        {
-                            var voderai = qfSelf.Owner;
-                            voderai.WeaknessAndResistance.AddResistance(voderaiProwler.DamageKind, resistanceValue);
-                        },
-                    });
-                }
                 creature.Traits.Add(Trait.Large);
-                creature.AddQEffect(new QEffect()
-                {
-                    AfterYouTakeAction = async (effect, action) =>
-                    {
-                        if (action.HasTrait(Trait.AttackOfOpportunity))
-                        {
-                            int randomNumber = R.Next(1, 101); // percentage dice
-                            if (randomNumber <= 10) // if I roll 10 or less (10%)
-                            {
-                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                            }
-                        }
-                    }
-                });
             });
         yield return new HeritageSelectionFeat(ModManager.RegisterFeatName("Voderaskid"),
                 "Your a quadrupedal avian wolf cat.",
                 "You a plain voderai.")
             .WithOnCreature((sheet, creature) =>
             {
-                var voderaiprowlFeat = sheet.AllFeats.FirstOrDefault(ft => ft.Name.StartsWith("Voderai Prowler:"));
-                if (voderaiprowlFeat != null)
+                creature.AddQEffect(new QEffect("Bite!", "You have a bite attack.")
                 {
-                    var voderaiProwler = VoderaiProwlerDescription.VoderaiProwlerDescriptions[voderaiprowlFeat.Name];
-                    var resistanceValue = (creature.Level + 1) / 2;
-                    creature.AddQEffect(new QEffect("Elemental Sweat",
-                        "You have " + voderaiProwler.DamageKind.HumanizeTitleCase2().ToLower() + " resistance " +
-                        resistanceValue + ".")
-                    {
-                        StateCheck = (qfSelf) =>
-                        {
-                            var voderai = qfSelf.Owner;
-                            voderai.WeaknessAndResistance.AddResistance(voderaiProwler.DamageKind, resistanceValue);
-                        },
-                    });
-                }
-                creature.AddQEffect(new QEffect()
-                {
-                    AfterYouTakeAction = async (effect, action) =>
-                    {
-                        if (action.HasTrait(Trait.AttackOfOpportunity))
-                        {
-                            int randomNumber = R.Next(1, 101); // percentage dice
-                            if (randomNumber <= 10) // if I roll 10 or less (10%)
-                            {
-                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                            }
-                        }
-                    }
+                    AdditionalUnarmedStrike = new Item(IllustrationName.Jaws, "bite",
+                            new[] { Trait.Finesse, Trait.Unarmed, Trait.Melee, Trait.Weapon })
+                        .WithWeaponProperties(new WeaponProperties("1d6", DamageKind.Piercing))
                 });
             });
         yield return new HeritageSelectionFeat(ModManager.RegisterFeatName("Voderaskidaly"),
@@ -229,38 +207,7 @@ public static class VoderaiAncestryLoader
                             new[] { Trait.Finesse, Trait.Unarmed, Trait.Melee, Trait.Weapon })
                         .WithWeaponProperties(new WeaponProperties("1d4", DamageKind.Piercing))
                 });
-                var voderaiprowlFeat = sheet.AllFeats.FirstOrDefault(ft => ft.Name.StartsWith("Voderai Prowler:"));
-                if (voderaiprowlFeat != null)
-                {
-                    var voderaiProwler = VoderaiProwlerDescription.VoderaiProwlerDescriptions[voderaiprowlFeat.Name];
-                    var resistanceValue = (creature.Level + 1) / 2;
-                    creature.AddQEffect(new QEffect("Elemental Sweat",
-                        "You have " + voderaiProwler.DamageKind.HumanizeTitleCase2().ToLower() + " resistance " +
-                        resistanceValue + ".")
-                    {
-                        StateCheck = (qfSelf) =>
-                        {
-                            var voderai = qfSelf.Owner;
-                            voderai.WeaknessAndResistance.AddResistance(voderaiProwler.DamageKind, resistanceValue);
-                        },
-                    });
-                }
                 creature.Traits.Add(Trait.Small);
-                creature.AddQEffect(new QEffect()
-                {
-                    AfterYouTakeAction = async (effect, action) =>
-                    {
-                        if (action.HasTrait(Trait.AttackOfOpportunity))
-                        {
-                            int randomNumber = R.Next(1, 101); // percentage dice
-                            if (randomNumber <= 10) // if I roll 10 or less (10%)
-                            {
-                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                            }
-                        }
-                    }
-                });
             });
     }
 }
