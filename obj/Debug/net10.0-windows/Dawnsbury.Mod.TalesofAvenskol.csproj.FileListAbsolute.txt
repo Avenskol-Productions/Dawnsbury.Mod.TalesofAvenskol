@@ -1,0 +1,13 @@
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\bin\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.deps.json
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\bin\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.dll
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\bin\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.pdb
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.csproj.AssemblyReference.cache
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.AssemblyInfoInputs.cache
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.AssemblyInfo.cs
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.csproj.CoreCompileInputs.cache
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.dll
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\refint\Dawnsbury.Mod.TalesofAvenskol.dll
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbury.Mod.TalesofAvenskol.pdb
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\ref\Dawnsbury.Mod.TalesofAvenskol.dll
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net10.0-windows\Dawnsbur.590DB7A7.Up2Date

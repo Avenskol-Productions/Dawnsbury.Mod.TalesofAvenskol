@@ -1,0 +1,5 @@
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net8.0\Dawnsbury.Mod.TalesofAvenskol.csproj.AssemblyReference.cache
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net8.0\Dawnsbury.Mod.TalesofAvenskol.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net8.0\Dawnsbury.Mod.TalesofAvenskol.AssemblyInfoInputs.cache
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net8.0\Dawnsbury.Mod.TalesofAvenskol.AssemblyInfo.cs
+C:\Users\pwthe\Documents\Visual Studio 2022\DawnsburyDaysMods\Dawnsbury.Mod.TalesofAvenskol\obj\Debug\net8.0\Dawnsbury.Mod.TalesofAvenskol.csproj.CoreCompileInputs.cache

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Dawnsbury.Mod.TalesofAvenskol/1.0.0": {
+        "runtime": {
+          "Dawnsbury.Mod.TalesofAvenskol.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Dawnsbury.Mod.TalesofAvenskol/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
