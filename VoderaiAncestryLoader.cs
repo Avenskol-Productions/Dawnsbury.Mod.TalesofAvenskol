@@ -25,9 +25,11 @@ using Dawnsbury.Display;
 using Dawnsbury.Display.Text;
 using Dawnsbury.Mod.TalesofAvenskol;
 using Dawnsbury.Modding;
+using Dawnsbury.Mods.LoresAndWeaknesses;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
+using static Dawnsbury.Modding.ModManager;
 
 public static class VoderaiAncestryLoader
 {
@@ -37,6 +39,7 @@ public static class VoderaiAncestryLoader
     public static readonly FeatName VoderaiArkaiFeat = ModManager.RegisterFeatName("Voderai Arkai");
     public static readonly FeatName VoderaiDalyFeat = ModManager.RegisterFeatName("Voderai Daly");
     public static readonly FeatName VoderaiWeaponFamiliarity = ModManager.RegisterFeatName("Voderai Weapon Familiarity");
+    public static readonly FeatName VoderaiLearnedHatchling = ModManager.RegisterFeatName("Voderai Learned Hatchling");
     public static readonly FeatName VoderaiPounce = ModManager.RegisterFeatName("Voderai Pounce");
     public static readonly FeatName VoderaiSwallow = ModManager.RegisterFeatName("Voderai Swallow");
     public static readonly FeatName VoderaiFanTail = ModManager.RegisterFeatName("Voderai Fan Tail");
@@ -59,7 +62,7 @@ public static class VoderaiAncestryLoader
         ModManager.AddFeat(new AncestrySelectionFeat(
                 ModManager.RegisterFeatName("ModVoderai", "Voderai"),
                 "Every voderai is born a avian wolf cat, even if their nature is inherently voracious. They are cautious and tend to live in packs (for the most part), but despite this: they are willing to mostly act within reason provided their senses are there to provide such. They thrive in jolly cooperation, and will often help others they don't even know!",
-                [Trait.Beast, VoderaiTrait],
+                [Trait.Beast, AvenskolCultureLoader.DoratorianCulture, VoderaiTrait],
                 6,
                 5,
                 [
@@ -147,6 +150,18 @@ public static class VoderaiAncestryLoader
                 values.SetProficiency(Trait.Sword, Proficiency.Trained);
                 values.SetProficiency(Trait.Spear, Proficiency.Trained);
             });
+        yield return new TrueFeat(VoderaiLearnedHatchling, 1,
+                "You are familiar with your own kindred and their ways.",
+                "You are trained in Voderai Lore, and gain the Additional Lore general feat for Voderai, You are also trained in Nature and Stealth. If your already trained in those you can substitute it for another skill.", [VoderaiTrait])
+            .WithOnSheet((skill) =>
+            {
+                skill.TrainInThisOrSubstitute(Skill.Nature);
+                skill.TrainInThisOrSubstitute(Skill.Stealth);
+                skill.TrainInThisOrSubstitute(AvenskolLores.VoderaiLore);
+                skill.IncreaseProficiency(atLevel: 3, AvenskolLores.VoderaiLore.Trait, Proficiency.Expert);
+                skill.IncreaseProficiency(atLevel: 7, AvenskolLores.VoderaiLore.Trait, Proficiency.Master);
+                skill.IncreaseProficiency(atLevel:15, AvenskolLores.VoderaiLore.Trait, Proficiency.Legendary);
+            });
         yield return new TrueFeat(VoderaiPounce, 1,
                 "You can pounce on potential prey.",
                 "You pounce on a target and grab them dealing 1d4 bludgeoning damage.", [VoderaiTrait])
@@ -174,7 +189,7 @@ public static class VoderaiAncestryLoader
             {
                 qf.BonusToSkillChecks = (skill, action, target) =>
                 {
-                    if (action.HasTrait(Trait.Skill)) return new Bonus((qf.Owner.Level + 1) / 2, BonusType.Circumstance, "Fan Tail");
+                    if (action.HasTrait(Trait.Skill)) return new Bonus((qf.Owner.Level + 1) / 2, BonusType.Circumstance, "Voderai Fan Tail");
                     return null;
                 };
             });
@@ -185,18 +200,18 @@ public static class VoderaiAncestryLoader
             {
                 qf.BonusToDefenses = (qf, action, defense) =>
                 {
-                    if (defense.IsSavingThrow() && action != null && action.HasTrait(Trait.Emotion)) return new Bonus((qf.Owner.Level + 1) / 2, BonusType.Circumstance, "Daly Fluff");
+                    if (defense.IsSavingThrow() && action != null && action.HasTrait(Trait.Emotion)) return new Bonus((qf.Owner.Level + 1) / 2, BonusType.Circumstance, "Voderai Daly Fluff");
                     return null;
                 };
             });
         yield return new TrueFeat(VoderaiDaeminaFervor, 1,
-                "You can grant aid more easily than your kindred normally can.",
+                "You can grant aid more easily than your kindred normally can. {b}Modding{/b} This heritage feat only works if you have one or more other mods, such as {i}More Basic Actions{/i} or {i}Swashbuckler{/i}, that implements the Aid reaction.",
                 "You gain a +1 circumstance bonus equal to half your level rounded up on checks to Aid.", [VoderaiTrait]).WithPrerequisite(VoderaiArkaiFeat, "Voderai Arkai")
-            .WithPermanentQEffect("You gain a +1 circumstance bonus equal to half your level rounded up on checks to Aid. {b}Modding{/b} This heritage feat only works if you have one or more other mods, such as {i}More Basic Actions{/i} or {i}Swashbuckler{/i}, that implements the Aid reaction.", qf =>
+            .WithPermanentQEffect("You gain a +1 circumstance bonus equal to half your level rounded up on checks to Aid.", qf =>
             {
                 qf.BonusToSkillChecks = (skill, action, target) =>
                 {
-                    if (action.ActionId == AidReaction) return null;
+                    if (action.ActionId == AidReaction) return new Bonus((qf.Owner.Level + 1) / 2, BonusType.Circumstance, "Voderai Daemina's Fervor");
                     return null;
                 };
             });

@@ -21,6 +21,10 @@
       <HintPath>D:\SteamLibrary\steamapps\common\Dawnsbury Days\Data\Dawnsbury Days.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Dawnsbury.Mods.LoresAndWeaknesses">
+      <HintPath>D:\SteamLibrary\steamapps\workshop\content\2693730\3710730920\CustomModsV3\Dawnsbury.Mods.LoresAndWeaknesses.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="MonoGame.Framework">
       <HintPath>D:\SteamLibrary\steamapps\common\Dawnsbury Days\Data\MonoGame.Framework.dll</HintPath>
       <Private>False</Private>
