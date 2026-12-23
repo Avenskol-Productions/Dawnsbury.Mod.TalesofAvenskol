@@ -31,9 +31,15 @@ using System.Linq;
 public static class VoderaiAncestryLoader
 {
     public static Trait VoderaiTrait;
+    public static Trait VoderaiBaseTrait;
+    public static Trait VoderaiArkaiTrait;
+    public static Trait VoderaiDalyTrait;
     public static readonly FeatName VoderaiWeaponFamiliarity = ModManager.RegisterFeatName("Voderai Weapon Familiarity");
     public static readonly FeatName VoderaiPounce = ModManager.RegisterFeatName("Voderai Pounce");
     public static readonly FeatName VoderaiSwallow = ModManager.RegisterFeatName("Voderai Swallow");
+    public static readonly FeatName VoderaiFanTail = ModManager.RegisterFeatName("Voderai Fan Tail");
+    public static readonly FeatName VoderaiDalyFluff = ModManager.RegisterFeatName("Voderai Daly Fluff");
+    public static readonly FeatName VoderaiDaeminaFervor = ModManager.RegisterFeatName("Voderai Daemina's Fervor");
 
     [DawnsburyDaysModMainMethod]
     public static void LoadMod()
@@ -41,6 +47,24 @@ public static class VoderaiAncestryLoader
         VoderaiTrait = ModManager.RegisterTrait(
             "Voderai",
             new TraitProperties("Voderai", true)
+            {
+                IsAncestryTrait = true
+            });
+        VoderaiBaseTrait = ModManager.RegisterTrait(
+            "Voderai Baseline",
+            new TraitProperties("Voderai Baseline", true)
+            {
+                IsAncestryTrait = true
+            });
+        VoderaiArkaiTrait = ModManager.RegisterTrait(
+            "Voderai Arkai",
+            new TraitProperties("Voderai Arkai", true)
+            {
+                IsAncestryTrait = true
+            });
+        VoderaiDalyTrait = ModManager.RegisterTrait(
+            "Voderai Daly",
+            new TraitProperties("Voderai Daly", true)
             {
                 IsAncestryTrait = true
             });
@@ -92,8 +116,8 @@ public static class VoderaiAncestryLoader
                             int randomNumber = R.Next(1, 101); // percentage dice
                             if (randomNumber <= 10) // if I roll 10 or less (10%)
                             {
-                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
-                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationOneRoundOrRestOfTheEncounter(action.Owner, false));
+                                effect.Owner.AddQEffect(QEffect.Confused(false, action).WithExpirationInTenRounds(action.Owner));
+                                effect.Owner.AddQEffect(QEffect.Stupefied(1).WithExpirationInTenRounds(action.Owner));
                             }
                         }
                     }
@@ -142,6 +166,27 @@ public static class VoderaiAncestryLoader
             {
                 self.AddQEffect(QEffect.SwallowWhole(Size.Small, () => [new KindedDamage(DiceFormula.FromText("1d6"), DamageKind.Acid)], (self.Level + 1) / 2));
             });
+        yield return new TrueFeat(VoderaiFanTail, 1,
+                "You can display your tail like a fan.",
+                "You gain a +4 circumstance bonus to the triggering skill check.", [VoderaiBaseTrait])
+            .WithPermanentQEffect("You gain a +4 circumstance bonus to the triggering skill check.", qf =>
+            {
+                qf.BonusToSkillChecks = (skill, action, creature) => (action != null && action.HasTrait(Trait.Skill)) ? new Bonus(4, BonusType.Circumstance, "Voderai Fan Tail") : null;
+            });
+        yield return new TrueFeat(VoderaiDalyFluff, 1,
+                "You can exercise your fluffiness as though you were still a puff.",
+                "+1 Circumstance bonus to saving throws against emotion effects.", [VoderaiDalyTrait])
+            .WithPermanentQEffect("+1 Circumstance bonus to saving throws against emotion effects.", qf =>
+            {
+                qf.BonusToSkillChecks = (skill, action, creature) => (action != null && action.HasTrait(Trait.Emotion)) ? new Bonus(1, BonusType.Circumstance, "Voderai Daly Fluff") : null;
+            });
+        yield return new TrueFeat(VoderaiDaeminaFervor, 1,
+                "You can grant aid more easily than your kindred normally can.",
+                "You gain a +4 circumstance bonus on checks to Aid.", [VoderaiArkaiTrait])
+            .WithPermanentQEffect("You gain a +4 circumstance bonus on checks to Aid.", qf =>
+            {
+                qf.BonusToSkillChecks = (skill, action, creature) => (action != null && action.HasTrait(Trait.Healing)) ? new Bonus(4, BonusType.Circumstance, "Voderai Daemina's Fervor") : null;
+            });
     }
     private static IEnumerable<Feat> CreateVoderaiProwlers()
     {
@@ -183,6 +228,8 @@ public static class VoderaiAncestryLoader
                         .WithWeaponProperties(new WeaponProperties("1d6", DamageKind.Bludgeoning))
                 });
                 creature.Traits.Add(Trait.Large);
+                creature.Traits.Add(Trait.Humanoid);
+                creature.Traits.Add(VoderaiArkaiTrait);
             });
         yield return new HeritageSelectionFeat(ModManager.RegisterFeatName("Voderaskid"),
                 "Your a quadrupedal avian wolf cat.",
@@ -195,6 +242,7 @@ public static class VoderaiAncestryLoader
                             new[] { Trait.Finesse, Trait.Unarmed, Trait.Melee, Trait.Weapon })
                         .WithWeaponProperties(new WeaponProperties("1d6", DamageKind.Piercing))
                 });
+                creature.Traits.Add(VoderaiBaseTrait);
             });
         yield return new HeritageSelectionFeat(ModManager.RegisterFeatName("Voderaskidaly"),
                 "You’re not like most other voderai. You are smol!",
@@ -208,6 +256,7 @@ public static class VoderaiAncestryLoader
                         .WithWeaponProperties(new WeaponProperties("1d4", DamageKind.Piercing))
                 });
                 creature.Traits.Add(Trait.Small);
+                creature.Traits.Add(VoderaiDalyTrait);
             });
     }
 }
