@@ -53,13 +53,6 @@ public static class VoderaiAncestryLoader
             });
         AddFeats(CreateVoderaiProwlers());
         AddFeats(CreateVoderaiAncestryFeats());
-        AddFeats(CreateVoderaiHeritageFeats());
-        VoderaiTrait = ModManager.RegisterTrait(
-            "Voderai",
-            new TraitProperties("Voderai", true)
-            {
-                IsAncestryTrait = true
-            });
 
         ModManager.AddFeat(new AncestrySelectionFeat(
                 ModManager.RegisterFeatName("ModVoderai", "Voderai"), // We can't use the name "Kobold" because that's already that name of our trait, and the feat technical name and the trait technical name would conflict.
